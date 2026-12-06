@@ -76,7 +76,8 @@ public enum MainBundle: Sendable {
     /// This helper reads the single Info.plist value for `key` and casts it to `String`, without
     /// copying the whole Info.plist into a Swift dictionary. When the app's `InfoPlist.strings`
     /// for the current locale has a value for `key`, that localized value is returned; otherwise
-    /// the Info.plist value is.
+    /// the Info.plist value is. Code that keys on a value, such as a Keychain service or a
+    /// stored field, should read the untranslated value from ``infoDictionary-swift.type.property`` instead.
     ///
     /// - Parameter key: The Info.plist key to look up (e.g., `"CFBundleName"`, `
     /// "CFBundleShortVersionString"`).

@@ -20,6 +20,17 @@ import os
         #expect(MainBundle.infoDictionary("SwiftyLoadLetterNotARealKey") == nil)
     }
     
+    /// Every key in the test host's Info.plist that holds a string, the inputs for the parity
+    /// test below.
+    static let infoPlistStringKeys: [String] = (Bundle.main.infoDictionary ?? [:])
+        .compactMap { $0.value is String ? $0.key : nil }
+        .sorted()
+
+    @Test("A key's value matches the raw Info.plist value in an unlocalized bundle", arguments: infoPlistStringKeys)
+    func infoDictionaryMatchesRawValue(_ key: String) {
+        #expect(MainBundle.infoDictionary(key) == Bundle.main.infoDictionary?[key] as? String)
+    }
+
     @Test("Each named accessor reads its own Info.plist key")
     func namedAccessorsReadTheirKeys() {
         #expect(MainBundle.appName == MainBundle.infoDictionary(MainBundle.Keys.appName.rawValue))
