@@ -45,8 +45,7 @@ public extension NWPath.LinkQuality {
         }
     }
     
-    /// - Returns: Value between 0 and 100 that provides an approximate visual
-    /// representation of the strength of the `LinkQuality`.
+    /// Value between 0 and 100 that provides an approximate visual representation of the strength of the `LinkQuality`.
     var percentage: Double {
         switch self {
         case .good:       100

@@ -20,7 +20,7 @@ public import Foundation
 /// ```
 public protocol Nameable {
     
-    /// - Returns: A human‑readable name identifying the conforming type.
+    /// A human‑readable name identifying the conforming type.
     var name: String { get }
 }
 
@@ -48,11 +48,6 @@ public extension Collection where Element: Nameable {
     
     /// Returns the elements whose `name` contains the given search text, using a
     /// case‑insensitive, locale‑aware comparison.
-    ///
-    /// The search checks if each element’s `name` contains the provided `text`.
-    /// `@inlinable` is used to suggest to the compiler that it is allowed to inline this
-    /// function. This can improve performance by eliminating the function call
-    /// overhead, especially in performance-critical code paths or tight loops.
     ///
     /// If `text` is empty, all elements are returned.
     ///

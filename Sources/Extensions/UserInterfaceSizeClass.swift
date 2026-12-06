@@ -22,7 +22,7 @@ public extension UserInterfaceSizeClass {
         .init(name, icon: icon)
     }
     
-    /// - Returns: `true` if the size class is `.compact`, otherwise `false`
+    /// `true` if the size class is `.compact`, otherwise `false`.
     var isCompact: Bool {
         self == .compact
     }

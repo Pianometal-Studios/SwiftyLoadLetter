@@ -38,7 +38,11 @@ public extension Listable {
     static var collection: String {
         navigationTitle
             .lowercased()
-            .components(separatedBy: .whitespacesAndNewlines.union(.punctuationCharacters))
+            .components(separatedBy: listableCollectionSeparators)
             .joined()
     }
 }
+
+/// The characters ``Listable/collection`` strips, built once instead of on every call.
+private let listableCollectionSeparators = CharacterSet.whitespacesAndNewlines
+    .union(.punctuationCharacters)

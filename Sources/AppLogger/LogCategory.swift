@@ -166,14 +166,16 @@ public enum LogCategory:
     /// layer that itself logs.
     private static let subsystem = Bundle.main.bundleIdentifier ?? "No BundleID"
     
-    /// Instance of logger for this category, lazily initialized with the app's bundle identifier as the subsystem
-    /// and the category's emoji label as the category.
-    ///
-    /// - Returns: The underlying `os.Logger` instance for this category.
+    /// One `os.Logger` per category, built once on first use with ``subsystem`` and the
+    /// category's emoji label, so a log call never pays for creating a logger.
+    private static let loggers: [Self: Logger] = Dictionary(
+        uniqueKeysWithValues: allCases.map { category in
+            (category, Logger(subsystem: subsystem, category: "\(category.emoji) \(category.name)"))
+        })
+
+    /// The cached `os.Logger` for this category.
     private var logger: Logger {
-        Logger(
-            subsystem: Self.subsystem,
-            category: "\(emoji) \(name)")
+        Self.loggers[self] ?? Logger(subsystem: Self.subsystem, category: "\(emoji) \(name)")
     }
     
     public var name: String {

@@ -8,7 +8,7 @@
 
 public import SwiftUI
 
-/// Where the batched roster fetch currently is, from the UI's point of view.
+/// Where a fetch currently is, from the UI's point of view, starting from ``idle`` before the first attempt.
 @frozen public enum FetchStatus:
     String,
     Staticable,

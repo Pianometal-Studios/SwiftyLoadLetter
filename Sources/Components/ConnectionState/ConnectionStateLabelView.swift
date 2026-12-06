@@ -39,14 +39,8 @@ public struct ConnectionStateLabelView: View {
     
     /// Creates a connection state label view.
     ///
-    /// - Parameter state: The connection state to display as a labeled icon.
-    ///
-    /// The initializer automatically configures the view with the appropriate
-    /// SF Symbol icon, color, and text label for the given state:
-    /// - `.connected`: Green checkmark with "Connected"
-    /// - `.disconnected`: Red X with "Disconnected"
-    /// - `.connecting`: Blue rotating arrows with "Connecting"
-    /// - `.disconnecting`: Orange rotating arrows with "Disconnecting"
+    /// - Parameter state: The connection state to display; its `name`, `icon` and `color`
+    ///   come from ``ConnectionState``.
     ///
     /// ## Example
     ///

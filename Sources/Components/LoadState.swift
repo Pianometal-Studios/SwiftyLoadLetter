@@ -8,7 +8,7 @@
 
 public import SwiftUI
 
-/// An enum that models the lifecycle of loading operations and provides UI components to display them.
+/// The lifecycle of a loading operation, with the name, icon and color to display each state.
 @frozen public enum LoadState:
     String,
     Staticable,

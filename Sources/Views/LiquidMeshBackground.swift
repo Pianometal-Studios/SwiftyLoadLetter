@@ -99,14 +99,14 @@ public struct LiquidMeshBackground: View {
         }
     }
     
-    /// Parks the drift at its current offsets when **Reduce Motion** is turned on mid-session.
+    /// Stops the drift and settles the glows at their resting offsets when **Reduce Motion** is
+    /// turned on mid-session.
     ///
-    /// - This deliberately uses the mechanism that otherwise causes the freeze this type warns
-    /// about: an unanimated write to ``isAnimating`` replaces the pending repeat-forever
-    /// transaction, which is exactly the wanted outcome here.
+    /// - The write must change ``isAnimating``: writing the value it already holds is no
+    /// change at all, so the repeat-forever transaction would keep running. An unanimated
+    /// write of `false` replaces that transaction, which is the outcome wanted here.
     private func stopAnimation() {
-        let currentValue = isAnimating
-        withAnimation(nil) { isAnimating = currentValue }
+        withAnimation(nil) { isAnimating = false }
     }
     
     /// Computes a vertical offset for the animated background circles, switching between

@@ -47,12 +47,15 @@ public enum MainBundle: Sendable {
     ///
     /// - Returns: The value of `Bundle.main.bundleIdentifier` if available.
     public static var identifier: String? {
-        guard let identifier = Bundle.main.bundleIdentifier else {
+        guard let identifier = cachedIdentifier else {
             logger(.swift, message: "Bundle identifier is nil")
             return nil
         }
         return identifier
     }
+
+    /// The main bundle's identifier, read once because it cannot change while the process runs.
+    private static let cachedIdentifier = Bundle.main.bundleIdentifier
     
     /// The full contents of the app’s main bundle Info.plist as a dictionary.
     ///
@@ -70,15 +73,15 @@ public enum MainBundle: Sendable {
     
     /// Attempts to retrieve a string value from the app’s main bundle Info.plist for a given key, if it exists.
     ///
-    /// This helper reads from `Bundle.main.infoDictionary` via `MainBundle.infoDictionary`
-    /// and attempts to cast the value associated with the provided key to `String`.
+    /// This helper reads the single, unlocalized Info.plist value for `key` and casts it to
+    /// `String`, without copying the whole Info.plist into a Swift dictionary.
     ///
     /// - Parameter key: The Info.plist key to look up (e.g., `"CFBundleName"`, `
     /// "CFBundleShortVersionString"`).
     ///
     /// - Returns: The string value for the key if it exists and is a `String`; otherwise, `nil`.
     public static func infoDictionary(_ key: String) -> String? {
-        guard let value = infoDictionary?[key] as? String else {
+        guard let value = CFBundleGetValueForInfoDictionaryKey(CFBundleGetMainBundle(), key as CFString) as? String else {
             logger(.swift, message: "Unable to find \(key) in Info.plist")
             return nil
         }

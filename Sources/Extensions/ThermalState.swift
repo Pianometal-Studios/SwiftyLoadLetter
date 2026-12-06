@@ -74,8 +74,7 @@ public extension ProcessInfo.ThermalState {
         }
     }
     
-    /// - Returns: Value between 0 and 100 that provides an approximate visual
-    /// representation of the severity of the `ThermalState`.
+    /// Value between 0 and 100 that provides an approximate visual representation of the severity of the `ThermalState`.
     var percentage: Double {
         switch self {
         case .nominal:    25

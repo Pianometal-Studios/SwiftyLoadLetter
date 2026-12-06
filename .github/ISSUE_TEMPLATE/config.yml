@@ -7,5 +7,5 @@ contact_links:
     url: https://github.com/Pianometal-Studios/SwiftyLoadLetter/security/advisories/new
     about: Please report security issues privately, not as public issues. See SECURITY.md for details.
   - name: 📚 Documentation
-    url: https://github.com/Pianometal-Studios/SwiftyLoadLetter#readme
-    about: Read the README for protocol overviews, components, extensions, and usage examples.
+    url: https://swiftpackageindex.com/Pianometal-Studios/SwiftyLoadLetter/documentation
+    about: Browse the full API documentation and articles on the Swift Package Index.

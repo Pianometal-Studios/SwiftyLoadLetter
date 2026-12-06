@@ -53,7 +53,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: The signal quality level represented as a number
+    /// The signal quality level represented as a number.
     public var strength: Int {
         switch self {
         case .excellent: 4

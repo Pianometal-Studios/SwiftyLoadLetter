@@ -4,33 +4,7 @@ Add SwiftyLoadLetter to your project and reach for its building blocks.
 
 ## Installation
 
-Add the package with Swift Package Manager.
-
-### Xcode
-
-Use **File → Add Package Dependencies** and enter:
-
-```
-https://github.com/Pianometal-Studios/SwiftyLoadLetter.git
-```
-
-### Package.swift
-
-```swift
-dependencies: [
-    .package(
-        url: "https://github.com/Pianometal-Studios/SwiftyLoadLetter.git",
-        .upToNextMajor(from: .init(2, 0, 0))
-    ),
-],
-targets: [
-    .target(name: "MyTarget", dependencies: [.byName(name: "SwiftyLoadLetter")])
-]
-```
-
-> Important: SwiftyLoadLetter is built with the Swift 6 language mode and requires
-> Swift 6.4 (Xcode 27) or later, with a minimum deployment target of iOS 27,
-> macOS 27, tvOS 27, visionOS 27, or watchOS 27.
+Add the package with Swift Package Manager, as the [installation steps](https://github.com/Pianometal-Studios/SwiftyLoadLetter#-installation) in the README show. The supported platforms and compiler settings are on the <doc:/documentation/SwiftyLoadLetter> landing page.
 
 ## Your first conforming type
 

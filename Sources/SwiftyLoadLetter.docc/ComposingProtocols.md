@@ -56,9 +56,12 @@ enum LogArea: String, Nameable, Iconable, Colorable {
     }
 }
 
-Label(LogArea.network.name, systemImage: LogArea.network.icon)
+Label(LogArea.network)
     .foregroundStyle(LogArea.network.color)
 ```
+
+`Label(_:)` accepts any ``Nameable`` & ``Iconable`` value, and ``ColorableLabelView``
+pairs it with a tint in one view.
 
 Similarly, ``Searchable`` is itself a composition — conforming to it means a type is
 ready to back an autocomplete field or a filterable list, and `search()` works
@@ -76,8 +79,11 @@ The `Network.framework` and system-state extensions (such as `NWPath.Status` and
 straight into a styled `Label`:
 
 ```swift
-Label(state.name, systemImage: state.icon)
-    .foregroundStyle(state.color)
+Label(PressureLevel.critical)              // a package enum, through Label(_:)
+
+let thermal = ProcessInfo.processInfo.thermalState
+Label(thermal.name, systemImage: thermal.icon)
+    .foregroundStyle(thermal.color)        // a system type, through its members
 ```
 
 ## See also

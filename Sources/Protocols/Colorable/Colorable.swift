@@ -23,7 +23,7 @@ public import SwiftUI
 /// ```
 public protocol Colorable {
     
-    /// - Returns: SwiftUI `Color` representing the conforming type.
+    /// SwiftUI `Color` representing the conforming type.
     var color: Color { get }
 }
 
