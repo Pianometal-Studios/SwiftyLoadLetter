@@ -73,8 +73,10 @@ public enum MainBundle: Sendable {
     
     /// Attempts to retrieve a string value from the app’s main bundle Info.plist for a given key, if it exists.
     ///
-    /// This helper reads the single, unlocalized Info.plist value for `key` and casts it to
-    /// `String`, without copying the whole Info.plist into a Swift dictionary.
+    /// This helper reads the single Info.plist value for `key` and casts it to `String`, without
+    /// copying the whole Info.plist into a Swift dictionary. When the app's `InfoPlist.strings`
+    /// for the current locale has a value for `key`, that localized value is returned; otherwise
+    /// the Info.plist value is.
     ///
     /// - Parameter key: The Info.plist key to look up (e.g., `"CFBundleName"`, `
     /// "CFBundleShortVersionString"`).
