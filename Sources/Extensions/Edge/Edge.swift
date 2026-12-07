@@ -10,7 +10,7 @@ public import SwiftUI
 
 public extension Edge {
     
-    /// - Returns: The edge opposite to the current edge.
+    /// The edge opposite to the current edge.
     var opposite: Self {
         switch self {
         case .top: .bottom

@@ -40,9 +40,7 @@ If you're not sure whether something fits, open a Discussion first — saves eve
 
 ### Requirements
 
-- **Xcode 27.0** or later
-- **Swift 6.4** toolchain, building in **Swift 6 language mode** with Approachable Concurrency (Complete strict concurrency checking)
-- Targets: **iOS / iPadOS / macOS / tvOS / visionOS / watchOS 27.0+**
+The Xcode version, Swift settings and platforms are listed under Compatibility in the [README](README.md).
 
 ### Getting the project running
 
@@ -83,7 +81,9 @@ Sources/
 │   ├── Battery/           UIDevice.BatteryState, WKInterfaceDeviceBatteryState
 │   ├── Edge/              Edge, HorizontalEdge, VerticalEdge, EdgeOrientation
 │   ├── GameController/    GCControllerPlayerIndex, GCDeviceBatteryState
-│   └── Network/           NWPath.Status, NWPath.LinkQuality, RadioType/, etc.
+│   ├── Network/           NWPath.Status, NWPath.LinkQuality, etc.
+│   │   └── RadioType/     NWInterface.RadioType and its Wi-Fi and cellular cases
+│   └── WatchKit/          WatchKit crown, wrist and runtime session types
 ├── Protocols/             Composable protocols (Nameable, Iconable, Colorable, ...)
 │   ├── Colorable/         Colorable protocol
 │   ├── Describable/       Describable protocol, DescribableObject, DescribableCardView
@@ -112,7 +112,7 @@ The project deliberately avoids `// MARK:` section dividers. Files should be sma
 
 ### Documentation comments
 
-All `public` declarations should have DocC-style documentation comments using Swift-flavored markdown. Use the standard callout names:
+All `public` declarations should have DocC-style documentation comments using Swift-flavored markdown. Write them with `///` directly above the declaration; don't use `//` for explanations, since it never reaches DocC or Quick Help. Start every comment with a one-line summary, including on properties, which take no `- Returns:`. Use the standard callout names:
 
 ```swift
 /// A short summary on the first line.
@@ -126,7 +126,7 @@ All `public` declarations should have DocC-style documentation comments using Sw
 ///
 /// - Parameters:
 ///    - input: What the parameter is for.
-///    - bool: If it's true
+///    - isTrue: What the flag changes.
 ///
 /// - Returns: What the function returns.
 ///
@@ -150,8 +150,7 @@ A runnable usage example in the doc comment is strongly preferred — it makes t
 
 ### Concurrency
 
-- The package builds with the Swift 6.4 toolchain in Swift 6 language mode, with Approachable Concurrency and **Complete** strict concurrency checking. 
-- Default actor isolation is `nonisolated`.
+- Default actor isolation is `nonisolated`; the README lists the other compiler settings.
 - Don't add `@MainActor` annotations unless the type or member genuinely needs to be main-isolated.
 
 ### Tests
@@ -178,7 +177,7 @@ import Testing
 2. **Fork the repository** and create a topic branch off `main`. Suggested branch naming: `fix/short-description`, `feat/short-description`, or `docs/short-description`.
 3. **Make your changes** in small, logical commits. We don't enforce a strict commit message format, but please write meaningful subjects.
 4. **Add or update tests** that exercise the new behavior.
-5. **Update documentation** — the README, in-line DocC comments, and any relevant guides.
+5. **Update documentation** — the in-line DocC comments, and the DocC articles if the change affects them.
 6. **Run the test suite** locally before opening the PR.
 7. **Open the PR** against `main`. Describe what changed and why, and link the issue it resolves.
 8. **Respond to review feedback.** We'll try to be prompt; please be patient if there's a gap.

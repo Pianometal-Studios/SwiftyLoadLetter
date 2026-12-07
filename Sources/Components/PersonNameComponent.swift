@@ -46,7 +46,7 @@ public enum PersonNameComponent: String, Staticable, Searchable {
         }
     }
     
-    /// - Returns: A placeholder string for the component, suitable for use in form fields.
+    /// A placeholder string for the component, suitable for use in form fields.
     public var placeholder: String {
         switch self {
         case .namePrefix: "Ex: Mr., Dr., Ms."

@@ -46,7 +46,7 @@ public enum FrequencyBands:
         }
     }
     
-    /// - Returns: The frequency in GHz associated with the frequency band.
+    /// The frequency in GHz associated with the frequency band.
     public var frequency: Double {
         switch self {
         case .twoFour:  2.4
@@ -59,12 +59,12 @@ public enum FrequencyBands:
         signalQuality.icon
     }
     
-    /// - Returns: `true` if the frequency band is considered high-speed (5.0 GHz or 6.0 GHz), otherwise `false`.
+    /// `true` if the frequency band is considered high-speed (5.0 GHz or 6.0 GHz), otherwise `false`.
     public var isHighSpeed: Bool {
         self != .twoFour
     }
     
-    /// - Returns: `true` if the frequency band is considered low-latency (6.0 GHz), otherwise `false`.
+    /// `true` if the frequency band is considered low-latency (6.0 GHz), otherwise `false`.
     public var isLowLatency: Bool {
         self == .sixZero
     }
@@ -73,7 +73,7 @@ public enum FrequencyBands:
         "\(frequency.formatted()) GHz"
     }
     
-    /// - Returns: The signal quality associated with the frequency band, which can be used to indicate the expected performance of a Wi-Fi connection on that band.
+    /// The signal quality associated with the frequency band, which can be used to indicate the expected performance of a Wi-Fi connection on that band.
     var signalQuality: SignalQuality {
         switch self {
         case .twoFour:  .fair
@@ -82,7 +82,7 @@ public enum FrequencyBands:
         }
     }
     
-    /// - Returns: The link quality associated with the frequency band, which can be used to indicate the expected performance of a Wi-Fi connection on that band.
+    /// The link quality associated with the frequency band, which can be used to indicate the expected performance of a Wi-Fi connection on that band.
     public var rangeQuality: NWPath.LinkQuality {
         switch self {
         case .twoFour:  .good

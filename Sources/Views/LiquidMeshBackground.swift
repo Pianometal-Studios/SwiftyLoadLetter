@@ -37,10 +37,11 @@ public import SwiftUI
 ///   - color2: The base color for the second circle, which is smaller and less blurred.
 ///
 /// - Important: Nothing outside the view should write its animation flag. The offsets are
-///   derived from that flag, and the repeat-forever transaction attached to the view’s own
-///   animated write *is* the engine that keeps them oscillating — so a later write to the same
-///   value, animated or not, replaces that transaction and parks the drift at its end offsets.
-///   That is why the flag is private and ``init(color1:color2:)`` is the only initializer.
+///   derived from that flag, and the repeat-forever animation attached to the view’s own
+///   animated write is what keeps them oscillating. A later write to the flag does not cancel
+///   that animation, so the view stops the drift by giving the circles a new identity whenever
+///   **Reduce Motion** changes. That is why the flag is private and ``init(color1:color2:)`` is
+///   the only initializer.
 ///
 /// - Authors: [@anderstabell](https://github.com/anderstabell)
 public struct LiquidMeshBackground: View {
@@ -74,6 +75,7 @@ public struct LiquidMeshBackground: View {
                     y: yOffset(isPositive: true))
         }
         .ignoresSafeArea()
+        .id(reduceMotion)
         .onAppear { startAnimation() }
         .onChange(of: reduceMotion) { _, isReduced in
             if isReduced {
@@ -99,14 +101,15 @@ public struct LiquidMeshBackground: View {
         }
     }
     
-    /// Parks the drift at its current offsets when **Reduce Motion** is turned on mid-session.
+    /// Settles the glows at their resting offsets when **Reduce Motion** is turned on mid-session.
     ///
-    /// - This deliberately uses the mechanism that otherwise causes the freeze this type warns
-    /// about: an unanimated write to ``isAnimating`` replaces the pending repeat-forever
-    /// transaction, which is exactly the wanted outcome here.
+    /// - The `.id(reduceMotion)` on the circles has already given them a new identity, which
+    /// discards the running repeat-forever animation; a write to ``isAnimating`` alone cannot,
+    /// because SwiftUI keeps playing that animation on top of the new value.
+    /// - Writing `false` puts the circles at rest and makes the next ``startAnimation()`` a real
+    /// change from `false` to `true`, which is what restarts the drift.
     private func stopAnimation() {
-        let currentValue = isAnimating
-        withAnimation(nil) { isAnimating = currentValue }
+        withAnimation(nil) { isAnimating = false }
     }
     
     /// Computes a vertical offset for the animated background circles, switching between

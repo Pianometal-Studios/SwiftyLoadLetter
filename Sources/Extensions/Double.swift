@@ -93,7 +93,7 @@ public extension Double {
         !self.isSignalingNaN
     }
     
-    /// - Returns: A style format in which numbers are spelled out in the language defined by the number formatter locale.
+    /// The number spelled out in words, in the current locale's language, such as "Forty-Two" for `42`.
     var name: String {
         guard let text = NumberFormatter.spellOut.string(from: .init(floatLiteral: self)) else {
             logger(.general, message: "Cannot spell out name for \(self)")

@@ -23,7 +23,7 @@ import Foundation
 /// ```
 public protocol Describable {
     
-    /// - Returns: A human‑readable, user‑facing description or summary of the value.
+    /// A human‑readable, user‑facing description or summary of the value.
     var details: String { get }
 }
 

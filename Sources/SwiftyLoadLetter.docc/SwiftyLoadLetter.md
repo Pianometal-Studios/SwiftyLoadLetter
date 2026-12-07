@@ -14,40 +14,7 @@ to one or several, and gain free behavior: a case-insensitive `search()` on any
 collection of ``Nameable`` values, a stable `customizationID` for `TabView`
 persistence, and more.
 
-```swift
-enum Tab: String, Staticable, Searchable, Iconable, Colorable, Listable {
-    case home, library, settings
-
-    var icon: String {
-        switch self {
-        case .home:     "house"
-        case .library:  "books.vertical"
-        case .settings: "gear"
-        }
-    }
-
-    var name: String {
-        switch self {
-        case .home:     "Home"
-        case .library:  "Library"
-        case .settings: "Settings"
-        }
-    }
-
-    var color: Color {
-        switch self {
-        case .home:     .blue
-        case .library:  .purple
-        case .settings: .gray
-        }
-    }
-
-    static let navigationTitle = "Tabs"
-}
-
-// Case-insensitive search comes for free via Nameable.
-let results = Tab.allCases.search("lib")   // [.library]
-```
+<doc:GettingStarted> builds a first conforming type step by step.
 
 On top of the protocols, the package ships ready-made **components** that model
 common app and system concepts (``AppleOS``, ``ConnectionState``, ``PressureLevel``,

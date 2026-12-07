@@ -35,8 +35,8 @@ public import SwiftUI
 /// ```
 public protocol Imageable {
     
-    /// - Note: The `@MainActor` annotation indicates that the `image` property
-    /// should be accessed on the main thread, which is important for UI-related resources.
-    /// - Returns: An `ImageResource` representing the conforming type.
+    /// An asset-catalog `ImageResource` representing the conforming type.
+    ///
+    /// - Note: The requirement is `@MainActor`, so read it on the main actor.
     @MainActor var image: ImageResource { get }
 }

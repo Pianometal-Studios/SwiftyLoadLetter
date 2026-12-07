@@ -77,7 +77,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: Single-letter abbreviation for the given compass point.
+    /// Single-letter abbreviation for the given compass point.
     public var abbreviation: String {
         switch self {
         case .north: "N"
@@ -87,7 +87,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: The compass point's bearing as an `Angle`.
+    /// The compass point's bearing as an `Angle`.
     public var angle: Angle {
         .degrees(locationDirection)
     }
@@ -101,8 +101,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: The compass point's bearing in degrees clockwise from north, the same
-    ///   convention as `CLLocationDirection`.
+    /// The compass point's bearing in degrees clockwise from north, the same convention as `CLLocationDirection`.
     public var locationDirection: Double {
         switch self {
         case .north: 0
@@ -121,7 +120,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: The opposite compass direction.
+    /// The opposite compass direction.
     public var opposite: Self {
         switch self {
         case .north: .south
@@ -131,7 +130,7 @@ public import SwiftUI
         }
     }
     
-    /// - Returns: The compass point's bearing in radians clockwise from north.
+    /// The compass point's bearing in radians clockwise from north.
     public var radians: Double {
         locationDirection.radians
     }

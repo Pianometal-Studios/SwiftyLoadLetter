@@ -35,8 +35,7 @@ public enum AppleOS:
     case tvOS
     case watchOS
     
-    /// - Returns: A device name commonly associated with the OS, such
-    ///   as "iPhone" for iOS or "Mac" for macOS.
+    /// A device name commonly associated with the OS, such as "iPhone" for iOS or "Mac" for macOS.
     public var device: String {
         switch self {
         case .iOS:      "iPhone"

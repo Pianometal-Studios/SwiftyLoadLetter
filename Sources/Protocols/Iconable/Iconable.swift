@@ -22,7 +22,7 @@ import Foundation
 /// valid and available for the specified target.
 public protocol Iconable {
     
-    /// - Returns: SF Symbol name suitable for use with `Image(systemName:)`.
+    /// SF Symbol name suitable for use with `Image(systemName:)`.
     var icon: String { get }
 }
 
