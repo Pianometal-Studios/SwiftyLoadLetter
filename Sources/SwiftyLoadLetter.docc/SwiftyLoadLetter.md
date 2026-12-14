@@ -69,6 +69,7 @@ and a strongly-typed **logging** layer built on `os.Logger`.
 - ``ConnectivityStatus``
 - ``FetchStatus``
 - ``FrequencyBands``
+- ``InstallSource``
 - ``LoadState``
 - ``PersonNameComponent``
 - ``PressureLevel``
@@ -97,3 +98,7 @@ and a strongly-typed **logging** layer built on `os.Logger`.
 - ``TargetEnvironment``
 - ``Formatters``
 - ``Iso8601``
+
+### Randomness
+
+- ``SplitMix64``

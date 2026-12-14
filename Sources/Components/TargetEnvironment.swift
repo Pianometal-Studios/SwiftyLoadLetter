@@ -18,7 +18,7 @@ import StoreKit
 /// ## Use Cases
 /// - Gating diagnostic or developer-only UI to debug builds.
 /// - Skipping network and persistence work while rendering SwiftUI previews.
-/// - Distinguishing a TestFlight build from an App Store release.
+/// - Telling an App Store build from a TestFlight build or one run from Xcode.
 /// - Detecting an iPhone or iPad app running on Apple Vision Pro or a Mac.
 @frozen public enum TargetEnvironment: Sendable {
     
@@ -58,27 +58,49 @@ import StoreKit
         ProcessInfo.processInfo.isiOSAppOnMac
     }
     
-    /// Indicates whether the app was installed through TestFlight.
+    /// Where the running build came from, read from StoreKit's `AppTransaction`.
     ///
-    /// Reads StoreKit’s `AppTransaction`, whose environment is `.sandbox` for a TestFlight
-    /// build and `.production` for an App Store release. A build run directly from Xcode
-    /// reports `.xcode`, and so returns `false`.
+    /// The transaction's environment is `.production` for an App Store build, `.sandbox` for a
+    /// TestFlight build and `.xcode` for a build run from Xcode. A transaction that can't be read
+    /// or verified is logged and answers ``InstallSource/unverified``.
     ///
-    /// - Returns: `true` when the app transaction is verified and its environment is
-    ///   `.sandbox`; otherwise `false`.
+    /// Call it from a task, never from a view's `body`, because StoreKit answers asynchronously.
     ///
-    /// - Note: This replaces the older `Bundle.main.appStoreReceiptURL` heuristic, which
-    ///   Apple deprecated in favor of `AppTransaction`.
-    public static func isTestFlight() async -> Bool {
+    /// ## Example
+    ///
+    /// ```swift
+    /// .task {
+    ///     source = await TargetEnvironment.installSource()
+    /// }
+    /// ```
+    ///
+    /// - Returns: The source the verified transaction names, or ``InstallSource/unverified``.
+    public static func installSource() async -> InstallSource {
         do {
             guard case .verified(let transaction) = try await AppTransaction.shared else {
                 logger(.swift, message: "Unable to verify AppTransaction")
-                return false
+                return .unverified
             }
-            return transaction.environment == .sandbox
+            return InstallSource(transaction.environment)
         } catch {
             logger(.swift, error: error)
-            return false
+            return .unverified
         }
+    }
+
+    /// Indicates whether the app was installed through TestFlight.
+    ///
+    /// - Returns: `true` when ``installSource()`` is ``InstallSource/testFlight``; otherwise
+    ///   `false`, including for a build run from Xcode.
+    public static func isTestFlight() async -> Bool {
+        await installSource() == .testFlight
+    }
+
+    /// Indicates whether the app was installed from the App Store.
+    ///
+    /// - Returns: `true` when ``installSource()`` is ``InstallSource/appStore``; otherwise
+    ///   `false`, including when the transaction can't be verified.
+    public static func isAppStore() async -> Bool {
+        await installSource() == .appStore
     }
 }
