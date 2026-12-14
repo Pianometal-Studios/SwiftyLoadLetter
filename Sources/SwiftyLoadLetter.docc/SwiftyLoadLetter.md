@@ -97,3 +97,7 @@ and a strongly-typed **logging** layer built on `os.Logger`.
 - ``TargetEnvironment``
 - ``Formatters``
 - ``Iso8601``
+
+### Randomness
+
+- ``SplitMix64``

@@ -15,7 +15,8 @@ public extension Double {
     ///
     /// This method uses the system's current locale to apply appropriate percent
     /// symbols, decimal separators, and grouping. The value is interpreted as a
-    /// fractional amount, where `1.0` corresponds to `100%`, `0.25` to `25%`, and so on.
+    /// fractional amount, where `1.0` corresponds to `100%`, `0.25` to `25%`, and so on. For a
+    /// value already on a 0–100 scale, use ``percent``.
     ///
     /// ## Example
     /// ```swift
@@ -33,6 +34,25 @@ public extension Double {
         formatted(.percent.precision(.fractionLength(fractionLength)))
     }
     
+    /// The value as an `Int`, rounded to the nearest whole number or truncated toward zero.
+    ///
+    /// ## Example
+    /// ```swift
+    /// let value: Double = 3.7
+    /// let rounded = value.asInt()        // 4
+    /// let truncated = value.asInt(false) // 3
+    /// ```
+    ///
+    /// - Parameter rounded: Whether to round the value before converting it. Pass `false` to
+    ///   truncate toward zero. Defaults to `true`.
+    ///
+    /// - Returns: The value as an integer.
+    ///
+    /// - Precondition: The value is finite and within `Int`'s range, or the conversion traps.
+    func asInt(_ rounded: Bool = true) -> Int {
+        Int(rounded ? self.rounded() : self)
+    }
+
     /// Returns the double value formatted as a localized currency string.
     ///
     /// This method formats the receiver using the system's current locale and currency,
@@ -126,6 +146,34 @@ public extension Double {
         self / 100
     }
     
+    /// The value, already on a 0–100 scale, formatted as a percentage with up to two fraction digits.
+    ///
+    /// A whole figure stays whole and a fractional one keeps its digits, so a stored percentage such
+    /// as a quarter percent reads as written. The current locale sets the separators and the sign's
+    /// position. For a fraction on a 0–1 scale, such as a progress value, use ``asPercent(_:)``.
+    ///
+    /// ## Example
+    ///
+    /// ```swift
+    /// 30.0.percent    // "30%"
+    /// 43.75.percent   // "43.75%"
+    /// 0.5.percent     // "0.5%"
+    /// ```
+    ///
+    /// - Returns: The value followed by a percent sign.
+    var percent: String {
+        percent(.autoupdatingCurrent)
+    }
+
+    /// The value formatted as ``percent`` is, in the given locale.
+    ///
+    /// - Parameter locale: The locale whose separators and sign position the string takes.
+    ///
+    /// - Returns: The value as a percentage string.
+    internal func percent(_ locale: Locale) -> String {
+        (self / 100).formatted(.percent.precision(.fractionLength(0...2)).locale(locale))
+    }
+
     /// Converts a fractional value (0.0–1.0) to a `PressureLevel` using predefined thresholds.
     ///
     /// - Returns: A `PressureLevel` corresponding to the receiver's value.
